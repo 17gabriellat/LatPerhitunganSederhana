@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 
@@ -52,16 +53,23 @@ class fSatu : Fragment() {
         val angka2 = arguments?.getInt("angka2") ?: 0
         val opAwal = arguments?.getString("op")
         val hasilAwal = arguments?.getInt("hasil")
+        val fromMain = arguments?.getBoolean("fromMain") ?: false
 
         // kalau dipanggil dari MainActivity (tombol +)
         if (opAwal != null && hasilAwal != null) {
             _layoutTombol.visibility = View.GONE
             _tvOperasi.visibility = View.VISIBLE
             _tvOperasi.text = "Operasi Matematika: $angka1 $opAwal $angka2"
-            bukaFragmentDua(opAwal, angka1, angka2, hasilAwal)
+            if(!fromMain){
+                bukaFragmentDua(opAwal, angka1, angka2, hasilAwal)
+            }
+
         }
 
         _btnKali.setOnClickListener {
+            val angka1 = (activity?.findViewById<EditText>(R.id.etAngka1)?.text?.toString()?.toIntOrNull()) ?: 0
+            val angka2 = (activity?.findViewById<EditText>(R.id.etAngka2)?.text?.toString()?.toIntOrNull()) ?: 0
+
             val hasil = angka1 * angka2
             _layoutTombol.visibility = View.GONE
             _tvOperasi.visibility = View.VISIBLE
@@ -70,6 +78,9 @@ class fSatu : Fragment() {
         }
 
         _btnBagi.setOnClickListener {
+            val angka1 = (activity?.findViewById<EditText>(R.id.etAngka1)?.text?.toString()?.toIntOrNull()) ?: 0
+            val angka2 = (activity?.findViewById<EditText>(R.id.etAngka2)?.text?.toString()?.toIntOrNull()) ?: 0
+
             val hasil = if (angka2 != 0) angka1 / angka2 else 0
             _layoutTombol.visibility = View.GONE
             _tvOperasi.visibility = View.VISIBLE

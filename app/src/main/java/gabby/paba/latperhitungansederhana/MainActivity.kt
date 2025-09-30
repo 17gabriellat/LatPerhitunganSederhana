@@ -25,8 +25,18 @@ class MainActivity : AppCompatActivity() {
         val _btnTambah = findViewById<Button>(R.id.btnTambah)
 
         if (savedInstanceState == null) {
+            val angka1 = _etAngka1.text.toString().toIntOrNull() ?: 0
+            val angka2 = _etAngka2.text.toString().toIntOrNull() ?: 0
+
+            val frag = fSatu().apply {
+                arguments = Bundle().apply {
+                    putInt("angka1", angka1)
+                    putInt("angka2", angka2)
+                }
+            }
+
             supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, fSatu())
+                .replace(R.id.fragment_container, frag)
                 .commit()
         }
 
@@ -35,12 +45,13 @@ class MainActivity : AppCompatActivity() {
             val angka2 = _etAngka2.text.toString().toIntOrNull() ?: 0
             val hasil = angka1 + angka2
 
-            val fragmentSatu = fSatu().apply {
+            val fragmentSatu = fDua().apply {
                 arguments = Bundle().apply {
                     putInt("angka1", angka1)
                     putInt("angka2", angka2)
                     putString("op", "+")
                     putInt("hasil", hasil)
+                    putBoolean("fromMain", true)
                 }
             }
 
