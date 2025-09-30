@@ -50,25 +50,10 @@ class fDua : Fragment() {
         val angka2 = arguments?.getInt("angka2") ?: 0
         val op = arguments?.getString("op")
 
-        if(hasil != null){
-            _tvOperasi.text = "Hasil = $hasil"
-        }else{
-            _tvOperasi.text = "Hasil"
-        }
+        _tvOperasi.text = "Hasil: $angka1 $op $angka2 = $hasil"
 
         _btnBack.setOnClickListener {
-            val fragmentSatu = fSatu()
-            fragmentSatu.arguments = Bundle().apply {
-                putInt("angka1", angka1)
-                putInt("abgka2", angka2)
-                putString("op", "+")
-                putInt("hasil", hasil)
-            }
-
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, fragmentSatu)
-                .addToBackStack(null)
-                .commit()
+            parentFragmentManager.popBackStack()
         }
     }
     companion object {

@@ -35,29 +35,18 @@ class MainActivity : AppCompatActivity() {
             val angka2 = _etAngka2.text.toString().toIntOrNull() ?: 0
             val hasil = angka1 + angka2
 
-            val fragmentSatu = fSatu()
-            fragmentSatu.arguments = Bundle().apply {
-                putInt("angka1", angka1)
-                putInt("abgka2", angka2)
-                putString("op", "+")
-                putInt("hasil", hasil)
-            }
-
-            val fragmentDua = fDua()
-            fragmentDua.arguments = Bundle().apply {
-                putInt("angka1", angka1)
-                putInt("abgka2", angka2)
-                putString("op", "+")
-                putInt("hasil", hasil)
+            val fragmentSatu = fSatu().apply {
+                arguments = Bundle().apply {
+                    putInt("angka1", angka1)
+                    putInt("angka2", angka2)
+                    putString("op", "+")
+                    putInt("hasil", hasil)
+                }
             }
 
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, fragmentSatu)
                 .addToBackStack(null)
-                .commit()
-
-            supportFragmentManager.beginTransaction()
-                .add(R.id.fragment_container, fragmentDua)
                 .commit()
         }
     }
