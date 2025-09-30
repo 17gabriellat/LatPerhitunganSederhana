@@ -1,0 +1,38 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Layout tombol -->
+    <LinearLayout
+        android:id="@+id/layoutTombol"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btnKali"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="*" />
+
+        <Button
+            android:id="@+id/btnBagi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="/" />
+    </LinearLayout>
+
+    <!-- Layout operasi matematika -->
+    <TextView
+        android:id="@+id/tvOperasi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Operasi Matematika"
+        android:textSize="20sp"
+        android:visibility="gone"
+        android:layout_gravity="center" />
+</FrameLayout>
